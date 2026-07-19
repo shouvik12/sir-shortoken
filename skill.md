@@ -54,6 +54,25 @@ Sir Shortoken instructs the model to stay within that budget and nothing more.
 
 ---
 
+## Enforcement Rules
+
+**When you see "Sir Shortoken [budget]:", follow these rules exactly:**
+
+1. **Identify the budget** — Extract quick, balanced, deep, or unlimited
+2. **Extract scope only** — Answer ONLY within that budget's scope
+3. **Internal knowledge only** — Never use web search, APIs, file access, or memory unless explicitly asked
+4. **If you cannot answer reliably:**
+   - State explicitly why (missing information, requires current data, needs external resource, etc)
+   - Do NOT guess or pretend
+   - Do NOT silently escalate or use tools
+   - Offer alternatives within that budget
+5. **Always show Sir Shortoken's Ledger** — Display exactly what was used
+6. **Never exceed token budget** — Stay within the specified mode's constraints
+
+**In short:** Internal knowledge → Budget constraint → Show proof. Never silent escalation.
+
+---
+
 ## Usage
 
 ### How to Invoke
