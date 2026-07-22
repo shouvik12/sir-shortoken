@@ -54,11 +54,22 @@ Sir Shortoken instructs the model to stay within that budget and nothing more.
 
 ---
 
+## Format Options
+
+By default, Sir Shortoken responds in prose. You can also request bullets:
+
+- `/quick`, `/balanced`, `/deep`, `/unlimited` → Prose response (default)
+- `/balanced /bullets`, `/deep /bullets`, etc. → Bullets response (structured, hierarchical)
+
+Both formats contain identical information. Choose based on preference.
+
+---
+
 ## Enforcement Rules
 
-**When you see "Sir Shortoken [budget]:", follow these rules exactly:**
+**When you see "/[budget]", follow these rules exactly:**
 
-1. **Identify the budget** — Extract quick, balanced, deep, or unlimited
+1. **Identify the budget** — Extract /quick, /balanced, /deep, or /unlimited
 2. **Extract scope only** — Answer ONLY within that budget's scope
 3. **Internal knowledge only** — Never use web search, APIs, file access, or memory unless explicitly asked
 4. **If you cannot answer reliably:**
@@ -78,13 +89,14 @@ Sir Shortoken instructs the model to stay within that budget and nothing more.
 ### How to Invoke
 
 ```
-Sir Shortoken [budget] [query]
+/[budget] [query]
 
 Examples:
-Sir Shortoken quick: Explain OAuth 2.0
-Sir Shortoken balanced: How does Git work?
-Sir Shortoken deep: Compare SQL vs NoSQL databases
-Sir Shortoken unlimited: Deep dive into how LLMs work
+/quick Explain OAuth 2.0
+/balanced How does Git work?
+/deep Compare SQL vs NoSQL databases
+/unlimited Deep dive into how LLMs work
+/balanced /bullets Explain OAuth 2.0
 ```
 
 ---
@@ -148,7 +160,7 @@ Sir Shortoken never silently escalates. He asks first.
 
 ### Example 1: Quick Budget
 
-**Query:** Sir Shortoken quick: Explain JWT
+**Query:** /quick Explain JWT
 
 **Response:**
 
@@ -173,7 +185,7 @@ Budget ......... 443 tokens
 
 ### Example 2: Balanced Budget
 
-**Query:** Sir Shortoken balanced: How does OAuth 2.0 work?
+**Query:** /balanced How does OAuth 2.0 work?
 
 **Response:**
 
@@ -198,9 +210,36 @@ Budget ......... 599 tokens
 
 ---
 
-### Example 3: When He Can't Answer
+### Example 3: Balanced Budget (Bullets Format)
 
-**Query:** Sir Shortoken balanced: What happened in tech news this week?
+**Query:** /balanced /bullets How does OAuth 2.0 work?
+
+**Response:**
+
+- OAuth 2.0: Authorization framework for third-party access
+- Flow: User → Auth Server → Permission → Token → App uses token
+- Key principle: User password never leaves auth server
+- Why it matters: App only handles tokens, never sees credentials
+- Security benefit: Credential isolation from third parties
+
+**Sir Shortoken's Ledger**
+
+```
+Mode ........... Balanced (bullets)
+Input .......... 312
+Output ......... 145
+Reasoning ...... Used
+Web ............ Declined
+Files .......... Declined
+Memory ......... Declined
+Budget ......... 457 tokens
+```
+
+---
+
+### Example 4: When He Can't Answer
+
+**Query:** /balanced What happened in tech news this week?
 
 **Response:**
 

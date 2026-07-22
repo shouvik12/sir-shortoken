@@ -114,7 +114,7 @@ No surprises. No hidden API calls. No pretending.
 ### Quick: Concise
 
 ```
-Sir Shortoken quick: Explain JWT
+/quick Explain JWT
 
 A JWT is a signed token with three parts: header (metadata), 
 payload (claims), signature (proof it wasn't tampered with). 
@@ -136,7 +136,7 @@ Budget ......... 443 tokens
 ### Balanced: Sweet Spot
 
 ```
-Sir Shortoken balanced: Explain OAuth 2.0
+/balanced Explain OAuth 2.0
 
 OAuth 2.0 is an authorization framework. It allows third-party 
 applications to access resources on your behalf without you 
@@ -163,7 +163,7 @@ Budget ......... 576 tokens
 ### Deep: Detailed
 
 ```
-Sir Shortoken deep: Explain JWT
+/deep Explain JWT
 
 A JWT (JSON Web Token) is a compact, self-contained format for 
 securely transmitting authenticated claims between parties. It 
@@ -266,14 +266,14 @@ Copy the [`skill.md`](./skill.md) into Claude (or your preferred LLM platform).
 ### Invoke Sir Shortoken
 
 ```
-Sir Shortoken [budget]: [your question]
+/[budget] [your question]
 ```
 
 **Budgets:**
-- `quick` — Essentials only. ~200-400 tokens.
-- `balanced` — Core + context. ~400-800 tokens. (Recommended)
-- `deep` — Detailed. ~800-1600 tokens.
-- `unlimited` — No budget. Full elaboration.
+- `/quick` — Essentials only. ~200-400 tokens.
+- `/balanced` — Core + context. ~400-800 tokens. (Recommended)
+- `/deep` — Detailed. ~800-1600 tokens.
+- `/unlimited` — No budget. Full elaboration.
 
 ### Read The Ledger
 
@@ -315,7 +315,7 @@ That's your proof of execution.
 ### Example 1: Git Explained
 
 ```
-Sir Shortoken balanced: Explain how Git works
+/balanced Explain how Git works
 
 Git is a distributed version control system. It stores your 
 project as immutable snapshots—each snapshot captures the 
@@ -341,7 +341,7 @@ commits to a remote. `pull` fetches and merges remote changes.
 ### Example 2: When He Doesn't Know
 
 ```
-Sir Shortoken balanced: What happened in AI this week?
+/balanced What happened in AI this week?
 
 I cannot answer this reliably from my internal knowledge alone.
 
@@ -369,7 +369,7 @@ Would you like to:
 
 1. Go to [`skill.md`](./skill.md)
 2. Copy it to Claude or your LLM
-3. Try: `Sir Shortoken balanced: Explain OAuth 2.0`
+3. Try: `/balanced Explain OAuth 2.0`
 4. Read the ledger
 
 ---

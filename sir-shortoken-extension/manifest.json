@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Sir Shortoken - Bullet Expander",
+  "version": "1.0.0",
+  "description": "Expand Claude's bullet responses to prose using local Ollama model",
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "webRequest",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "https://claude.ai/*",
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*"
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Sir Shortoken - Bullet Expander"
+  },
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
