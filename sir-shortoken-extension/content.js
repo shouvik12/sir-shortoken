@@ -8,9 +8,24 @@ function isBulletMessage(text) {
   return bulletPatterns.some(pattern => pattern.test(text));
 }
 
-// Extract bullets from message
+// Extract only the bullet content, excluding reasoning summary and Ledger
 function extractBullets(text) {
-  return text;
+  let cleaned = text;
+
+  // Strip everything from "Sir Shortoken's Ledger" onward
+  const ledgerIndex = cleaned.indexOf("Sir Shortoken's Ledger");
+  if (ledgerIndex !== -1) {
+    cleaned = cleaned.substring(0, ledgerIndex);
+  }
+
+  // Strip leading reasoning-summary line(s) before the first real bullet
+  // Bullets start with -, •, *, or a number followed by a period
+  const bulletStartMatch = cleaned.match(/^[\s\S]*?(?=^[\s]*[-•*]\s|^[\s]*\d+\.\s)/m);
+  if (bulletStartMatch) {
+    cleaned = cleaned.substring(bulletStartMatch[0].length);
+  }
+
+  return cleaned.trim();
 }
 
 // Find all Claude responses in the chat
@@ -37,8 +52,10 @@ function injectExpandButton(messageElement) {
     return;
   }
 
-  // Get the text content
-  const textContent = messageElement.innerText || messageElement.textContent;
+  // Get the raw text, then extract only the bullet content
+  // (strips reasoning-summary line and Sir Shortoken's Ledger before sending to local model)
+  const rawText = messageElement.innerText || messageElement.textContent;
+  const textContent = extractBullets(rawText);
   
   // Create button container
   const buttonContainer = document.createElement('div');
