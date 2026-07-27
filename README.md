@@ -1,5 +1,4 @@
 # Sir Shortoken
-
 ![Sir Shortoken](./sir-shortoken.png)
 
 **Meet Sir Shortoken.**
@@ -20,26 +19,26 @@ The facts stay. The redundancy goes. The objective isn't to make answers smaller
 
 He made a promise:
 
-> **Know more.**  
-> **Say less.**  
+> **Know more.**
+> **Say less.**
 > **Prove it.**
 
-✔ 40–60% shorter technical explanations  
-✔ Core concepts preserved  
-✔ Internal knowledge first  
-✔ Explicit permission before search  
+✔ 40–60% shorter technical explanations
+✔ Core concepts preserved
+✔ Internal knowledge first
+✔ Explicit permission before search
 ✔ Execution ledger
 
 ---
 
 ## Real Adoption
 
-✅ **14 clones in 48 hours**  
-✅ **Featured on NetEase** (Chinese tech news, 300k+ readers) — [Read article](https://www.163.com/dy/article/L28KENH005561FZH.html)  
-✅ **Trending on TrendShift** (GitHub trending tracker) — [View on TrendShift](https://trendshift.io/repositories/86586)  
-✅ **Featured on AIWedia** (AI tools directory) — [View on AIWedia](https://aiwedia.com/ai-news)  
-✅ **Active discussions:** r/OpenAI, r/LocalLLM, r/ClaudeAI, r/ChatGPT  
-✅ **International reach:** Picked up by Google, ranked in search results  
+✅ **14 clones in 48 hours**
+✅ **Featured on NetEase** (Chinese tech news, 300k+ readers) — [Read article](https://www.163.com/dy/article/L28KENH005561FZH.html)
+✅ **Trending on TrendShift** (GitHub trending tracker) — [View on TrendShift](https://trendshift.io/repositories/86586)
+✅ **Featured on AIWedia** (AI tools directory) — [View on AIWedia](https://aiwedia.com/ai-news)
+✅ **Active discussions:** r/OpenAI, r/LocalLLM, r/ClaudeAI, r/ChatGPT
+✅ **International reach:** Picked up by Google, ranked in search results
 
 ---
 
@@ -115,16 +114,19 @@ No surprises. No hidden API calls. No pretending.
 
 ```
 Sir Shortoken quick: Explain JWT
+```
 
+```
 A JWT is a signed token with three parts: header (metadata), 
 payload (claims), signature (proof it wasn't tampered with). 
 Use symmetric signing (shared secret) or asymmetric signing 
 (public/private key).
 
 Critical rule: Decoding ≠ verifying. Always verify the signature.
+```
 
-Sir Shortoken's Ledger
-
+**Sir Shortoken's Ledger**
+```
 Mode ........... Quick
 Input .......... 287
 Output ......... 156
@@ -137,7 +139,9 @@ Budget ......... 443 tokens
 
 ```
 Sir Shortoken balanced: Explain OAuth 2.0
+```
 
+```
 OAuth 2.0 is an authorization framework. It allows third-party 
 applications to access resources on your behalf without you 
 sharing your password.
@@ -149,9 +153,10 @@ uses that token to access your resources on Google's servers.
 
 Key insight: Your password never leaves Google. The app only 
 ever handles tokens, not credentials.
+```
 
-Sir Shortoken's Ledger
-
+**Sir Shortoken's Ledger**
+```
 Mode ........... Balanced
 Input .......... 287
 Output ......... 289
@@ -164,7 +169,9 @@ Budget ......... 576 tokens
 
 ```
 Sir Shortoken deep: Explain JWT
+```
 
+```
 A JWT (JSON Web Token) is a compact, self-contained format for 
 securely transmitting authenticated claims between parties. It 
 consists of three Base64URL-encoded parts: header, payload, and 
@@ -190,9 +197,10 @@ issuer (iss), audience (aud). Never skip signature verification.
 Common mistakes: accepting unsigned tokens, not validating claims, 
 using weak secrets, storing JWTs insecurely, embedding sensitive 
 data in the payload.
+```
 
-Sir Shortoken's Ledger
-
+**Sir Shortoken's Ledger**
+```
 Mode ........... Deep
 Input .......... 287
 Output ......... 687
@@ -200,6 +208,32 @@ Reasoning ...... Used
 Web ............ Declined
 Budget ......... 974 tokens
 ```
+
+### Bullets: Same Facts, No Prose
+
+```
+/bullets Explain OAuth 2.0
+```
+
+```
+- OAuth 2.0: authorization framework, not authentication
+- User never shares password with third-party app
+- Flow: User → Authorization Server → Grant Permission → Access Token
+- App uses token to access resources on user's behalf
+- Password never leaves the authorization server
+```
+
+**Sir Shortoken's Ledger**
+```
+Mode ........... Bullets
+Input .......... 287
+Output ......... 145
+Reasoning ...... Used
+Web ............ Declined
+Budget ......... 432 tokens
+```
+
+Same information as the prose version above. About half the tokens.
 
 ---
 
@@ -209,15 +243,12 @@ Typical technical explanations become:
 
 ```
 Unlimited
-
 ████████████████████████████████ 100%
 
 Balanced
-
 ███████████████                  ~50%
 
 Quick
-
 ████████                         ~35%
 ```
 
@@ -275,9 +306,22 @@ Sir Shortoken [budget]: [your question]
 - `deep` — Detailed. ~800-1600 tokens.
 - `unlimited` — No budget. Full elaboration.
 
+Or use Bullets Mode / Aggressive Bullets Mode instead — these are standalone modes, not budget modifiers:
+
+```
+/bullets [your question]
+/aggressive-bullets [your question]
+```
+
+- `/bullets` — Same facts, one per line instead of prose. ~24-70% fewer tokens than a direct prose answer, averaging ~48%.
+- `/aggressive-bullets` — Maximum compression. Terse fragments, heavy abbreviation. ~70%+ fewer tokens, averaging ~74%.
+
+Neither one takes a budget word — Bullets Mode and Aggressive Bullets Mode each have their own fixed compression target.
+
 ### Read The Ledger
 
 Every response includes `Sir Shortoken's Ledger`:
+
 ```
 Mode ........... Balanced
 Input .......... 287
@@ -288,6 +332,51 @@ Budget ......... 576 tokens
 ```
 
 That's your proof of execution.
+
+---
+
+## Companion Extension: Expand Bullets Mode to Full Prose, Locally
+
+Bullets Mode and Aggressive Bullets Mode save tokens by cutting connective language — but that also makes them less pleasant to read as a finished explanation.
+
+A companion browser extension closes that gap. It takes Sir Shortoken's Bullets Mode output and expands it back into full prose — using a small model (Qwen 2.5) running locally on your own machine via Ollama. Sir Shortoken never generates this prose. Your computer does, for free.
+
+```
+You: /bullets Explain OAuth 2.0
+Sir Shortoken: [bullets — this is the only part billed to Claude]
+You: [click "Expand to Prose" in the extension]
+Local model: [full prose, rendered on your machine, zero additional tokens]
+```
+
+### Install
+
+1. Clone this repo and load the `extension/` folder in Chrome
+   ```
+   chrome://extensions/ → Developer mode → Load unpacked → select extension/
+   ```
+2. Install [Ollama](https://ollama.ai) and pull a model:
+   ```bash
+   ollama pull qwen2.5:7b
+   ```
+3. Start Ollama with the required setting (needed for the extension to reach it):
+   ```bash
+   OLLAMA_ORIGINS="chrome-extension://*" ollama serve
+   ```
+4. On claude.ai, use Sir Shortoken in Bullets Mode, then click **✨ Expand to Prose**.
+
+### Validated — The Honest Numbers
+
+Tested across 16 runs on technical topics (StatefulSets, Git, rate limiting, CSS specificity, JWT, ACID transactions, load balancing, DNS resolution, Raft leader election, TCP handshake, HTTP/2 multiplexing, virtual memory):
+
+**Savings:**
+- Bullets Mode: ~24–70% fewer tokens than direct prose, averaging ~48%
+- Aggressive Bullets Mode: ~70–78% fewer tokens, averaging ~74%
+
+**Fidelity — reported straight, not rounded up:**
+- Bullets Mode: consistently clean. A small number of runs softened one minor detail (a name, a specific term) without losing the underlying meaning.
+- Aggressive Bullets Mode: most runs came back completely clean, but a real, identified failure mode exists — when a response includes any line describing itself (a title, a comment like "recognized recurring request"), the local expansion can weave that line into the explanation as a fabricated claim. This has been confirmed across multiple tests. Documenting a rule against it in skill.md has not, on its own, stopped Claude from occasionally generating that kind of line — this is a known, open issue, not a solved one.
+
+**What this means in practice:** trust the local expansion fully on dense technical content in standard Bullets Mode. Treat Aggressive Bullets Mode expansions as high-confidence but worth a second glance, especially if the response includes any self-referential framing.
 
 ---
 
@@ -316,7 +405,9 @@ That's your proof of execution.
 
 ```
 Sir Shortoken balanced: Explain how Git works
+```
 
+```
 Git is a distributed version control system. It stores your 
 project as immutable snapshots—each snapshot captures the 
 entire state of all files at a moment in time.
@@ -342,7 +433,9 @@ commits to a remote. `pull` fetches and merges remote changes.
 
 ```
 Sir Shortoken balanced: What happened in AI this week?
+```
 
+```
 I cannot answer this reliably from my internal knowledge alone.
 
 My training data ends in January 2025. This question requires 
@@ -357,11 +450,13 @@ Would you like to:
 
 ## Tested
 
-✅ Compression — Extracts core concepts without elaboration  
-✅ Boundary Respect — Doesn't pretend to know recent events  
-✅ Voice Consistency — Same persona across all queries  
-✅ Budget Discipline — Quick < Balanced < Deep works reliably  
-✅ Stress Testing — Prioritizes under pressure instead of caving  
+✅ Compression — Extracts core concepts without elaboration
+✅ Boundary Respect — Doesn't pretend to know recent events
+✅ Voice Consistency — Same persona across all queries
+✅ Budget Discipline — Quick < Balanced < Deep works reliably
+✅ Stress Testing — Prioritizes under pressure instead of caving
+✅ Bullets Mode Fidelity — 16-run validation, consistently clean
+✅ Aggressive Bullets Mode Fidelity — 16-run validation, mostly clean, one known open issue (see Companion Extension section above)
 
 ---
 
@@ -376,14 +471,14 @@ Would you like to:
 
 ## The Promise
 
-> Most AI personas speak differently.  
-> Sir Shortoken thinks differently.  
->   
-> He respects your time.  
-> He optimizes for information density.  
-> He never pretends.  
-> He never secretly escalates.  
->   
+> Most AI personas speak differently.
+> Sir Shortoken thinks differently.
+>
+> He respects your time.
+> He optimizes for information density.
+> He never pretends.
+> He never secretly escalates.
+>
 > Every sentence earns its place.
 
 That's Sir Shortoken.
@@ -393,8 +488,6 @@ That's Sir Shortoken.
 **Questions?** Open an issue or reach out.
 
 **Want to contribute?** Improvements to the skill are welcome.
-
----
 
 Built for developers who'd rather understand than scroll.
 
