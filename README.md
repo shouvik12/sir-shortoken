@@ -33,12 +33,14 @@ He made a promise:
 
 ## Real Adoption
 
-✅ **14 clones in 48 hours**
-✅ **Featured on NetEase** (Chinese tech news, 300k+ readers) — [Read article](https://www.163.com/dy/article/L28KENH005561FZH.html)
-✅ **Trending on TrendShift** (GitHub trending tracker) — [View on TrendShift](https://trendshift.io/repositories/86586)
-✅ **Featured on AIWedia** (AI tools directory) — [View on AIWedia](https://aiwedia.com/ai-news)
-✅ **Active discussions:** r/OpenAI, r/LocalLLM, r/ClaudeAI, r/ChatGPT
-✅ **International reach:** Picked up by Google, ranked in search results
+
+✅ 86 clones, 45 unique cloners (14 days)
+✅ 527 views, 42 unique visitors (14 days)
+✅ Featured on NetEase (Chinese tech news, 300k+ readers) — Read article
+✅ Trending on TrendShift (GitHub trending tracker) — View on TrendShift
+✅ Featured on AIWedia (AI tools directory) — View on AIWedia
+✅ Active discussions: r/ClaudeAI, r/Claude, r/Ollama, r/LocalLLM
+✅ International reach: Picked up by Google and Bing, ranked in search results
 
 ---
 
