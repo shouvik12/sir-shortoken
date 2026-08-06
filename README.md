@@ -258,6 +258,28 @@ Compression without compromise.
 
 ---
 
+## LELP-S+ Benchmark (Real Token Counts)
+
+LELP-S+ was evaluated across **5 technical topics** (TCP congestion control, virtual memory, B-trees, Raft consensus, Redis persistence) using **GPT, Claude, Gemini, and DeepSeek**.
+
+| Rank | Model | Avg. Savings |
+|------|-------|-------------:|
+| 🥇 | GPT | **44%** |
+| 🥈 | Gemini | **36%** |
+| 🥉 | Claude | **32%** |
+| 4 | DeepSeek | **30%** |
+
+**Evaluation summary**
+
+- **20 responses** analyzed (4 models × 5 topics)
+- **Real tokenizer measurements** (not estimated token counts)
+- **Zero fabrication** across all responses
+- GPT produced the most aggressive compression while preserving requested technical content
+- Gemini consistently ranked second
+- Claude and DeepSeek favored more conservative compression, with DeepSeek occasionally expanding beyond the requested scope
+
+The benchmark measures **compression efficiency**, not model quality. All four models remained technically accurate; the difference was how much redundant explanation each removed while preserving the requested facts.
+
 ## The Difference
 
 **Without Sir Shortoken:**
