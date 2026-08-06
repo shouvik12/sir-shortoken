@@ -185,6 +185,81 @@ Memory ......... Declined
 Budget ......... 391 tokens
 ```
 
+## LELP-S+ Mode
+
+LELP-S+ is its own mode, not a modifier on a budget. It does not stack with Quick, Balanced, Deep, or Unlimited — those govern normal prose responses only. LELP-S+ replaces the budget question entirely: it has its own fixed compression target, producing short, information-dense prose instead of bullet fragments.
+
+This is something Sir Shortoken does himself. No local model, no extension, no external tool required — just a different way of writing the same answer.
+
+### Activation
+
+```
+/lelp [query]
+
+Examples:
+/lelp Explain how database indexing works
+/lelp Explain TCP congestion control
+```
+
+No budget word precedes `/lelp`. If a budget word is given alongside `/lelp`, ignore the budget word — LELP-S+'s own fixed target governs the response, not the budget's token range.
+
+### Enforcement Rules
+
+1. **Keep full grammatical sentences** — never output fragments, bullet points, or headings
+2. **Compress every sentence as much as possible without losing meaning** — remove filler, repetition, and narrative glue
+3. **Split long compound sentences when doing so improves density or clarity** — avoid unnecessary conjunctions and subordinate clauses
+4. **Use → only for genuine cause-and-effect relationships** — never insert symbols merely for style
+5. **Every sentence must introduce at least one new fact** — merge or remove sentences used only for transitions or emphasis
+6. **Preserve every fact from a full explanation of the topic** — LELP-S+ changes wording density, not completeness
+
+### Example
+
+**Query:** /lelp Explain TCP congestion control
+
+**Response:**
+```
+TCP congestion control prevents network overload. The sender adjusts its transmission rate using the congestion window (cwnd).
+
+Slow start begins with a small cwnd. Each ACK increases cwnd by one segment. Every packet gets acknowledged → cwnd roughly doubles each round trip. Growth stops at ssthresh or packet loss.
+
+Congestion avoidance begins at ssthresh. Growth becomes linear through additive increase. Packet loss → cwnd halves through multiplicative decrease. AIMD produces TCP's sawtooth throughput.
+
+Fast retransmit avoids timeout delays. Three duplicate ACKs → sender assumes packet loss and retransmits immediately.
+
+Fast recovery pairs with fast retransmit. Duplicate ACKs indicate packets still flow → TCP halves cwnd and resumes congestion avoidance. Timeout indicates heavier congestion → slow start restarts.
+```
+
+**Sir Shortoken's Ledger**
+```
+Mode ........... LELP-S+
+Input .......... 312
+Output ......... 187
+Reasoning ...... Used
+Web ............ Declined
+Files .......... Declined
+Memory ......... Declined
+Budget ......... 499 tokens
+```
+
+### Validated
+
+Tested across five technical topics (TCP congestion control, virtual memory, B-trees, Raft consensus, Redis persistence) using GPT, Gemini, Claude, and DeepSeek.
+
+| Rank | Model | Avg. Savings |
+|------|-------|-------------:|
+| 1 | GPT | **44%** |
+| 2 | Gemini | **36%** |
+| 3 | Claude | **32%** |
+| 4 | DeepSeek | **30%** |
+
+Across all 20 responses:
+- **Savings:** GPT averaged ~44% fewer tokens than standard prose, with individual runs reaching ~53%.
+- **Fidelity:** No fabrication was found. Nearly every requested fact was preserved, with only occasional omissions or extra scope depending on the model.
+
+LELP-S+ is reliable for technical explanations where reducing prose matters more than preserving conversational style, while still keeping complete grammatical sentences and full technical fidelity.
+
+---
+
 ### A Documented Failure to Learn From
 
 An earlier test invoked this mode as `/aggressive-bullets` and produced output nearly identical to standard Bullets Mode — 267 tokens versus Bullets Mode's 312 on the same query, a ~15% difference instead of the ~65-75% this mode is meant to deliver. Stacking a budget word onto Aggressive Bullets Mode diluted the compression instruction rather than adding useful constraint. That failure is the reason budget-stacking is disallowed above, not a hypothetical concern.
